@@ -1,7 +1,12 @@
 package il.ac.tau.cs.software1.bigram;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Locale;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+
 
 public class BigramModel {
     public static final int MAX_VOCABULARY_SIZE = 14500;
@@ -70,6 +75,14 @@ public class BigramModel {
         return ELEMENT_NOT_FOUND;
     }
 
+    public static String[] readFile(String fileName) throws IOException {
+        File file = new File(fileName);
+        BufferedReader br = new BufferedReader(new FileReader(file));
+        String[] lines = br.lines().toArray(String[]::new);
+        br.close();
+        return lines;
+    }
+
     ///////////////////////////////////////////////////////////////////////////
     // Questions 1 - 5: implement these
     ///////////////////////////////////////////////////////////////////////////
@@ -79,8 +92,28 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
+        String[] lines = readFile(fileName);
+        int cnt = 0;
+        int len = lines.length;
+        String[] Vocab = new String[MAX_VOCABULARY_SIZE];
+        for (int i=0; i < len ; i++){
+            String[] tokens = lines[i].split("\\s+");
+            int n = tokens.length;
+            for(int j=0; j<n;j++){
+                string token = normalizeWord(tokens[j]);
+                if(token != null && findIndex(Vocab, token) == ELEMENT_NOT_FOUND){
+                    Vocab[cnt] = token;
+                    cnt++;
+                    if (cnt == MAX_VOCABULARY_SIZE){
+                        return Vocab;
+                    }
+                }
+
+            }
+
+
+        }
+        return Arrays.copyOf(Vocab, cnt);
     }
 
     /*
