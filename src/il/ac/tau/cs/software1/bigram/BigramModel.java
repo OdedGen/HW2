@@ -163,13 +163,13 @@ public class BigramModel {
      */
     public void saveModel(String fileName) throws IOException { // Question 3
         int words = mVocabulary.length;
-        try (Writer writer = new FileWriter(fileName + VOC_FILE_SUFFIX)){
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName + VOC_FILE_SUFFIX))){
             writer.write(words + " words" + System.lineSeparator());
             for(int i=0;i<words;i++){
                 writer.write(i +","+ mVocabulary[i] + System.lineSeparator());
             }
         }
-        try (Writer writer = new FileWriter(fileName + COUNTS_FILE_SUFFIX)){
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName + COUNTS_FILE_SUFFIX))){
             for(int i = 0; i <words;i++){
                 for(int j =0;j<words;j++){
                     if(mBigramCounts[i][j] != 0){
