@@ -184,7 +184,14 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void loadModel(String fileName) throws IOException { // Question 4
-        // TODO: implement
+        String[] linesVoc = readFile(fileName+VOC_FILE_SUFFIX);
+        int words = linesVoc.length -1;
+        String[] nVoc = new String[words];
+        for(int i =0; i< words; i++){
+            nVoc[i] = linesVoc[i+1].substring(linesVoc[i+1].indexOf(",")+1);
+        }
+        mVocabulary = nVoc;
+        
     }
 
     /*
