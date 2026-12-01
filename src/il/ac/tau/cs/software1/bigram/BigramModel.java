@@ -100,7 +100,7 @@ public class BigramModel {
             String[] tokens = lines[i].split("\\s+");
             int n = tokens.length;
             for(int j=0; j<n;j++){
-                string token = normalizeWord(tokens[j]);
+                String token = normalizeWord(tokens[j]);
                 if(token != null && findIndex(Vocab, token) == ELEMENT_NOT_FOUND){
                     Vocab[cnt] = token;
                     cnt++;
@@ -113,7 +113,11 @@ public class BigramModel {
 
 
         }
-        return Arrays.copyOf(Vocab, cnt);
+        String[] newVocab = new String[cnt];
+        for (int i = 0; i < cnt; i++){
+            newVocab[i] = Vocab[i];
+        }
+        return newVocab;
     }
 
     /*
@@ -121,8 +125,33 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
-        // TODO: implement
-        return null;
+        String[] lines = readFile(fileName);
+        int len = vocabulary.length;
+        int range = lines.length;
+        int[][] array = new int[len][len];
+        for(int i=0; i<range; i++){
+            String words[] = lines[i].split("\\s+");
+            int wordcount = words.length;
+            for(int j=0; j<wordcount-1;j++){
+                String first = normalizeWord(words[j]);
+                String second = normalizeWord(words[j+1]);
+                if(first!= null && second!=null){
+                int idxf = findIndex(vocabulary, first);
+                int idxs = findIndex(vocabulary, second);
+                if(idxs != ELEMENT_NOT_FOUND && idxf != ELEMENT_NOT_FOUND){
+                    array[idxf][idxs]++;
+                }}
+
+
+                
+            }
+
+
+
+
+
+        }
+        return array;
     }
 
     /*
