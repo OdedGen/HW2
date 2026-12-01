@@ -7,6 +7,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.Writer;
+import java.lang.annotation.ElementType;
 import java.io.BufferedWriter;
 
 public class BigramModel {
@@ -191,7 +192,18 @@ public class BigramModel {
             nVoc[i] = linesVoc[i+1].substring(linesVoc[i+1].indexOf(",")+1);
         }
         mVocabulary = nVoc;
-        
+        String[] linesCounts = readFile(fileName+COUNTS_FILE_SUFFIX);
+        int[][] bCounts = new int[words][words];
+        int len = linesCounts.length;
+        for(int i =0; i< len; i++){
+            int first = Integer.parseInt(linesCounts[i].substring(0, linesCounts[i].indexOf(",")));
+            int second = Integer.parseInt(linesCounts[i].substring(linesCounts[i].indexOf(",")+1, linesCounts[i].indexOf(":")));
+            int count = Integer.parseInt(linesCounts[i].substring(linesCounts[i].indexOf(":")+1));
+            bCounts[first][second] = count;  
+
+        }
+        mBigramCounts = bCounts;
+
     }
 
     /*
@@ -201,8 +213,28 @@ public class BigramModel {
      * @post: if sentence is probable, according to the model, $ret = true, else, $ret = false
      */
     public boolean isLegalSentence(String sentence) { // Question 5
-        // TODO: implement
-        return false;
+        if(sentence.isEmpty()){
+            return true;
+        }
+        String[] words = sentence.split(" ");
+        int len = words.length;
+        if(len==1){if(findIndex(mVocabulary, words[0])!= ELEMENT_NOT_FOUND){
+            return true;}
+            return false;
+        }        for(int i = 0; i< len-1;i++){
+            int idxOne = findIndex(mVocabulary,words[i]);
+            int idxTwo = findIndex(mVocabulary, words[i+1]);
+            if(idxOne == ELEMENT_NOT_FOUND || idxTwo== ELEMENT_NOT_FOUND){
+                return false;
+            }
+            if(mBigramCounts[idxOne][idxTwo] != 0){
+                continue;
+            }
+            return false;
+        }
+
+
+        return true;
     }
 
     ///////////////////////////////////////////////////////////////////////////
