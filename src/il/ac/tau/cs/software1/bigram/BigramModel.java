@@ -1,12 +1,13 @@
 package il.ac.tau.cs.software1.bigram;
 
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.Locale;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
-
+import java.io.FileWriter;
+import java.io.Writer;
+import java.io.BufferedWriter;
 
 public class BigramModel {
     public static final int MAX_VOCABULARY_SIZE = 14500;
@@ -82,6 +83,8 @@ public class BigramModel {
         br.close();
         return lines;
     }
+
+    
 
     ///////////////////////////////////////////////////////////////////////////
     // Questions 1 - 5: implement these
@@ -159,7 +162,22 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
+        int words = mVocabulary.length;
+        try (Writer writer = new FileWriter(fileName + VOC_FILE_SUFFIX)){
+            writer.write(words + " words" + System.lineSeparator());
+            for(int i=0;i<words;i++){
+                writer.write(i +","+ mVocabulary[i] + System.lineSeparator());
+            }
+        }
+        try (Writer writer = new FileWriter(fileName + COUNTS_FILE_SUFFIX)){
+            for(int i = 0; i <words;i++){
+                for(int j =0;j<words;j++){
+                    if(mBigramCounts[i][j] != 0){
+                        writer.write(i+","+j+":"+mBigramCounts[i][j]+System.lineSeparator());
+                    }
+                }
+            }}
+
     }
 
     /*
